@@ -1,0 +1,43 @@
+<mxfile host="app.diagrams.net" version="21.0.0">
+  <diagram name="ScoreAndSave" id="score-save">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" page="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="strategy" value="&lt;&lt;interface&gt;&gt;&#xa;IScoreStrategy&#xa;+ GetPointsForBlock(type)" style="swimlane;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="220" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="default" value="DefaultScoreStrategy&#xa;Simple: 10&#xa;ThreeHit: 30&#xa;Unbreackable: 0" style="swimlane" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="220" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="manager" value="ScoreManager&#xa;+ AddBlockScore()&#xa;+ GetScore()" style="swimlane;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="320" y="80" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="memento" value="PlayingStateMemento&#xa;platform, ball, blocks, score, lives" style="swimlane" vertex="1" parent="1">
+          <mxGeometry x="320" y="220" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="caretaker" value="PlayingStateCaretaker&#xa;+ SaveCheckpoint()&#xa;+ RestoreCheckpoint()&#xa;+ SaveToFile() / LoadFromFile()" style="swimlane;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="320" y="330" width="260" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="playing" value="GameStatePlayingData&#xa;Observer: block destroyed -&gt; score" style="swimlane" vertex="1" parent="1">
+          <mxGeometry x="40" y="330" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="inh" style="endArrow=block;endFill=0;" edge="1" parent="1" source="default" target="strategy">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="use1" value="uses" style="endArrow=open;dashed=1;" edge="1" parent="1" source="manager" target="strategy">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="use2" value="creates/restores" style="endArrow=open;dashed=1;" edge="1" parent="1" source="caretaker" target="memento">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="use3" style="endArrow=open;dashed=1;" edge="1" parent="1" source="playing" target="manager">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="use4" style="endArrow=open;dashed=1;" edge="1" parent="1" source="playing" target="caretaker">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

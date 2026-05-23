@@ -1,0 +1,25 @@
+<mxfile host="app.diagrams.net" version="21.0.0">
+  <diagram name="FragileBlocksBonus" id="fragile">
+    <mxGraphModel dx="900" dy="600" grid="1" page="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="cmd" value="&lt;&lt;interface&gt;&gt;&#xa;IGameCommand&#xa;+ Execute()&#xa;+ Undo()" style="swimlane;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="fragile" value="MakeBlocksFragileCommand&#xa;Execute: hitCount = 1&#xa;Undo: restore hitCount&#xa;&lt;&lt;Command&gt;&gt;" style="swimlane;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="240" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="block" value="Block&#xa;+ ForceHitCount()" style="swimlane" vertex="1" parent="1">
+          <mxGeometry x="340" y="100" width="160" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="manager" value="ActiveBonusManager&#xa;stores command + timer 5-10s&#xa;Undo on expire" style="swimlane" vertex="1" parent="1">
+          <mxGeometry x="340" y="220" width="240" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="endArrow=block;" edge="1" parent="1" source="fragile" target="cmd"/>
+        <mxCell id="e2" style="endArrow=open;dashed=1;" edge="1" parent="1" source="fragile" target="block"/>
+        <mxCell id="e3" style="endArrow=open;dashed=1;" edge="1" parent="1" source="manager" target="fragile"/>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

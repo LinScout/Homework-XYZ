@@ -1,0 +1,55 @@
+<mxfile host="app.diagrams.net" version="21.0.0">
+  <diagram name="ArkanoidMain" id="main">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="game" value="Game&#xa;+ recordsTable&#xa;+ UpdateRecord()&#xa;+ LoadRecordsFromFile()" style="swimlane;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="200" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="playing" value="GameStatePlayingData&#xa;+ scoreManager&#xa;+ saveCaretaker&#xa;+ bonusManager&#xa;+ Notify()" style="swimlane;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="240" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="ball" value="Ball&#xa;+ behavior: IBallBehavior&#xa;+ IsPiercing()" style="swimlane" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="platform" value="Platform&#xa;+ SetSizeScale()&#xa;+ SetSpeedMultiplier()" style="swimlane" vertex="1" parent="1">
+          <mxGeometry x="260" y="220" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="block" value="Block&#xa;+ GetBlockType()&#xa;+ ForceHitCount()" style="swimlane" vertex="1" parent="1">
+          <mxGeometry x="500" y="220" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="bonus" value="Bonus&#xa;BonusFactory&#xa;ActiveBonusManager" style="swimlane;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="score" value="ScoreManager&#xa;IScoreStrategy&#xa;DefaultScoreStrategy" style="swimlane;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="300" y="360" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="memento" value="PlayingStateMemento&#xa;PlayingStateCaretaker" style="swimlane;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="560" y="360" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="endArrow=open;endFill=0;" edge="1" parent="1" source="game" target="playing">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" style="endArrow=open;endFill=0;" edge="1" parent="1" source="playing" target="ball">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="endArrow=open;endFill=0;" edge="1" parent="1" source="playing" target="platform">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="endArrow=open;endFill=0;" edge="1" parent="1" source="playing" target="block">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="endArrow=open;endFill=0;" edge="1" parent="1" source="playing" target="bonus">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" style="endArrow=open;endFill=0;" edge="1" parent="1" source="playing" target="score">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" style="endArrow=open;endFill=0;" edge="1" parent="1" source="playing" target="memento">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

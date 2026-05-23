@@ -1,0 +1,28 @@
+<mxfile host="app.diagrams.net" version="21.0.0">
+  <diagram name="WidePlatformBonus" id="wide-platform">
+    <mxGraphModel dx="900" dy="600" grid="1" page="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="iface" value="&lt;&lt;interface&gt;&gt;&#xa;IPlatformModifier&#xa;+ Apply()&#xa;+ Revert()" style="swimlane;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="220" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="wide" value="WidePlatformModifier&#xa;Apply: scale 1.6&#xa;&lt;&lt;Strategy&gt;&gt;" style="swimlane;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="220" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="platform" value="Platform&#xa;+ SetSizeScale()" style="swimlane" vertex="1" parent="1">
+          <mxGeometry x="320" y="100" width="180" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="manager" value="ActiveBonusManager&#xa;ApplyBonus(WidePlatform)&#xa;Revert after 5-10 sec" style="swimlane" vertex="1" parent="1">
+          <mxGeometry x="320" y="220" width="260" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="factory" value="BonusFactory&#xa;CreateRandomBonus()" style="swimlane" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="200" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="endArrow=block;" edge="1" parent="1" source="wide" target="iface"/>
+        <mxCell id="e2" style="endArrow=open;dashed=1;" edge="1" parent="1" source="wide" target="platform"/>
+        <mxCell id="e3" style="endArrow=open;dashed=1;" edge="1" parent="1" source="manager" target="wide"/>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,30 @@
+<mxfile host="app.diagrams.net" version="21.0.0">
+  <diagram name="FireBallBonus" id="fire-ball">
+    <mxGraphModel dx="900" dy="600" grid="1" page="1" pageWidth="1169" pageHeight="827">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="iface" value="&lt;&lt;interface&gt;&gt;&#xa;IBallBehavior&#xa;+ GetSpeedMultiplier()&#xa;+ IsPiercing()" style="swimlane;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="220" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="normal" value="NormalBallBehavior" style="swimlane" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="180" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="decorator" value="FireBallDecorator&#xa;speed x1.8&#xa;piercing = true&#xa;&lt;&lt;Decorator&gt;&gt;" style="swimlane;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="280" y="200" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="ball" value="Ball&#xa;behavior: shared_ptr&lt;IBallBehavior&gt;" style="swimlane" vertex="1" parent="1">
+          <mxGeometry x="520" y="90" width="200" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="bonus" value="BonusType::FireBall&#xa;ActiveBonusManager::ApplyBonus()" style="swimlane" vertex="1" parent="1">
+          <mxGeometry x="520" y="220" width="240" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="endArrow=block;" edge="1" parent="1" source="normal" target="iface"/>
+        <mxCell id="e2" style="endArrow=block;" edge="1" parent="1" source="decorator" target="iface"/>
+        <mxCell id="e3" value="wraps" style="endArrow=open;dashed=1;" edge="1" parent="1" source="decorator" target="normal"/>
+        <mxCell id="e4" style="endArrow=open;dashed=1;" edge="1" parent="1" source="ball" target="iface"/>
+        <mxCell id="e5" style="endArrow=open;" edge="1" parent="1" source="bonus" target="decorator"/>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
